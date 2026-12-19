@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>La Junta · Panel de campaña</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--n:#FF6600;--a:#FFDE21;--m:#5E296E;--g:#CF0FAC;--l:#E6B8EE;--ink:#2A0A33;--cr:#FFF8F1;--mute:#7a6380;--line:#eadff0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--cr);color:var(--ink);font-size:15px;line-height:1.45}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 40px}
+header{background:var(--m);color:var(--cr);padding:26px 0 22px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--n) 0 33%,var(--a) 33% 66%,var(--g) 66%)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.kick{font-family:'Bebas Neue';letter-spacing:2px;color:var(--a);font-size:18px}
+h1{font-family:'Bebas Neue';font-weight:400;font-size:52px;line-height:.95}
+h1 span{color:var(--n)}
+.upd{font-size:13px;color:var(--l);text-align:right}
+.btn{display:inline-block;margin-top:6px;background:var(--a);color:var(--ink);font-weight:600;font-size:13px;padding:7px 14px;border-radius:30px;text-decoration:none}
+.cd{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.cd div{background:rgba(255,255,255,.1);border-radius:10px;padding:6px 12px;font-size:13px}
+.cd b{font-family:'Bebas Neue';font-size:24px;font-weight:400;color:var(--a);margin-right:4px}
+h2{font-family:'Bebas Neue';font-weight:400;font-size:30px;color:var(--m);margin:34px 0 12px;display:flex;align-items:center;gap:10px}
+h2:before{content:"";width:10px;height:26px;background:var(--n);border-radius:3px}
+.grid{display:grid;gap:14px}
+.k4{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.k2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.card{min-width:0;overflow-x:auto;background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 1px 0 var(--line),0 6px 20px rgba(94,41,110,.06)}
+.card h3{font-size:14px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.big{font-family:'Bebas Neue';font-size:56px;line-height:1;color:var(--ink)}
+.big small{font-size:24px;color:var(--mute)}
+.sub{font-size:13px;color:var(--mute);margin-top:4px}
+.hero{background:var(--ink);color:var(--cr)}
+.hero h3{color:var(--l)}.hero .big{color:var(--a)}.hero .big small,.hero .sub{color:var(--l)}
+.bar{height:12px;background:var(--line);border-radius:10px;overflow:hidden;margin-top:12px}
+.hero .bar{background:rgba(255,255,255,.15)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--n),var(--a));border-radius:10px}
+.ins{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.in{background:#fff;border-radius:12px;padding:12px 14px 12px 46px;position:relative;font-size:14px;box-shadow:0 1px 0 var(--line)}
+.in:before{position:absolute;left:12px;top:10px;font-size:20px}
+.in.ok:before{content:"✅"}.in.alerta:before{content:"⚠️"}.in.info:before{content:"💡"}
+.in.alerta{border-left:4px solid var(--n)}.in.ok{border-left:4px solid #2bb673}.in.info{border-left:4px solid var(--g)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;text-transform:uppercase;color:var(--mute);font-weight:600;padding:6px 8px;border-bottom:2px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.meta td{background:#fff6e0;font-weight:600}
+.hb{display:grid;grid-template-columns:minmax(90px,170px) 1fr 44px;align-items:center;gap:8px;font-size:13.5px;margin:5px 0}
+.hb .t{height:16px;background:var(--line);border-radius:6px;overflow:hidden;display:flex}
+.hb .t i{display:block;height:100%}
+.hb .v{text-align:right;font-weight:600}
+.lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.leg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin:4px 0 8px}
+.leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:#ffe9da;color:#a33f00;border-radius:20px;padding:3px 10px;font-size:12.5px;font-weight:500}
+svg text{font-family:Poppins;font-size:11px;fill:var(--mute)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;padding:6px 9px;border-radius:8px;opacity:0;transition:opacity .1s;white-space:nowrap}
+.rel{position:relative}
+.links a{display:block;padding:10px 12px;border-radius:10px;background:var(--cr);margin-top:8px;text-decoration:none;color:var(--m);font-weight:600}
+.links a:hover{background:var(--l)}
+.foot{font-size:12px;color:var(--mute);margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
+.dates #fechas>div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.dates b{color:var(--m)}
+@media(max-width:560px){h1{font-size:40px}.big{font-size:46px}.upd{text-align:left}}
+</style></head><body>
+<header><div class="wrap">
+ <div class="top">
+  <div><div class="kick">La Junta · Ana María Castaño al Concejo</div><h1>Panel de <span>campaña</span></h1></div>
+  <div class="upd">Actualizado: <span id="upd"></span><br><a class="btn" id="reload" href="#">↻ Actualizar datos</a></div>
+ </div>
+ <div class="cd" id="cd"></div>
+</div></header>
+<main class="wrap">
+
+<h2>¿Cómo vamos?</h2>
+<div class="grid k4" id="kpis"></div>
+
+<h2>Lo que nos dicen los datos</h2>
+<div class="ins" id="ins"></div>
+
+<h2>Metas y ritmo necesario</h2>
+<div class="grid k2">
+ <div class="card"><h3>Escenarios al corte (17 oct 2027)</h3><table id="esc"></table>
+  <p class="sub" style="margin-top:10px">Registros necesarios = votos ÷ 60% de conversión. "Faltan" descuenta los registros que ya cuentan.</p></div>
+ <div class="card"><h3>Rampa mensual sugerida (escenario meta)</h3><div class="rel" id="rampa"></div>
+  <p class="sub">Arranca suave en enero y sube hacia septiembre, cuando la campaña tiene más recordación.</p></div>
+</div>
+
+<h2>Registros en el tiempo</h2>
+<div class="card"><h3>Formulario web · acumulado y por día</h3>
+ <div class="leg"><span style="--c:var(--m)">Acumulado</span><span style="--c:var(--a)">Registros del día</span></div>
+ <div class="rel" id="serie"></div></div>
+
+<h2>Territorio</h2>
+<div class="grid k2">
+ <div class="card"><h3>Registros por comuna</h3>
+  <div class="leg"><span style="--c:var(--m)">Formulario web</span><span style="--c:var(--g)">Base general</span></div>
+  <div id="com"></div>
+  <div id="sinreg"></div></div>
+ <div class="card"><h3>Barrios con más registros (web)</h3><div id="bar"></div></div>
+</div>
+
+<h2>Equipo y coordinadores</h2>
+<div class="card"><h3>Registros por coordinador o quien invitó</h3><table id="coord"></table>
+ <p class="sub" id="coordnota" style="margin-top:10px"></p></div>
+
+<h2>Quiénes se están sumando</h2>
+<div class="grid k2">
+ <div class="card"><h3>Rango de edad</h3><div id="edad"></div></div>
+ <div class="card"><h3>Cómo se quieren sumar</h3><div id="rol"></div></div>
+ <div class="card"><h3>Temas que más les importan</h3><div id="tem"></div></div>
+ <div class="card"><h3>Origen de los datos</h3><table id="orig"></table></div>
+</div>
+
+<h2>Contexto de la elección</h2>
+<div class="grid k2">
+ <div class="card dates"><h3>Fechas clave</h3><div id="fechas"></div></div>
+ <div class="card"><h3>Referencia Concejo de Manizales 2023</h3><div id="ref"></div>
+  <p class="sub" style="margin-top:8px">Para la curul, la lista debe pasar el umbral y llegar a la cifra repartidora, y Ana debe ser la más votada de su lista.</p></div>
+ <div class="card links"><h3>Herramientas del equipo</h3><div id="links"></div></div>
+</div>
+
+<div class="foot" id="foot"></div>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=0)=>Number(n).toLocaleString('es-CO',{maximumFractionDigits:d,minimumFractionDigits:d});
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+const NS='http://www.w3.org/2000/svg';function S(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e}
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const tip=$('tip');function showTip(ev,txt){tip.textContent=txt;tip.style.opacity=1;const x=Math.min(ev.pageX+12,window.innerWidth-tip.offsetWidth-10);tip.style.left=x+'px';tip.style.top=(ev.pageY-36)+'px'}function hideTip(){tip.style.opacity=0}
+
+const API='https://script.google.com/macros/s/AKfycbygF3pbGbNp-piX97obYWMv0PkLjxm-UmXL9h4VJBVqaP8_K9Xwmf5ryaJTIhD49-YO/exec';
+const CLAVE=(location.hash||'').replace('#','').trim();
+const IDS=['cd','kpis','ins','esc','com','sinreg','bar','edad','rol','tem','coord','orig','fechas','ref','links'];
+function pintar(D){IDS.forEach(i=>{$(i).innerHTML=''});
+
+const K=D.kpi, M=D.escen[1];
+$('upd').textContent=D.actualizado;
+[['días para el corte de registros',K.restantes],['días para la elección',K.diasEleccion],['registros web esta semana',K.r7]].forEach(([t,v])=>{const d=el('div');const b=el('b',null,fmt(v));d.append(b,document.createTextNode(t));$('cd').append(d)});
+function kpi(cls,t,big,small,sub,pct){const c=el('div','card '+cls);c.append(el('h3',null,t));const b=el('div','big',big);if(small){b.append(el('small',null,' '+small))}c.append(b);if(sub)c.append(el('div','sub',sub));if(pct!=null){const br=el('div','bar');const i=el('i');i.style.width=Math.max(1,pct*100)+'%';br.append(i);c.append(br)}$('kpis').append(c)}
+kpi('hero','Registros que cuentan para la meta',fmt(K.registrosMeta),'/ '+fmt(M.necesarios),fmt(M.avance*100,1)+'% de la meta ('+fmt(M.votos)+' votos)',M.avance);
+kpi('','Faltan para la meta',fmt(M.faltan),null,fmt(M.dia,1)+' por día · '+fmt(M.semana)+' por semana · '+fmt(M.mes)+' por mes');
+kpi('','Ritmo real (últimos 30 días)',fmt(K.ritmoDia30,1),'por día',K.r30+' registros web en 30 días · se necesitan '+fmt(M.dia,1)+'/día',Math.min(1,K.ritmoDia30/M.dia));
+if(K.enRampa)kpi('','Este mes',fmt(K.regMes),'/ '+fmt(K.metaMes[1]),'Registros web del mes frente a la rampa',Math.min(1,K.regMes/Math.max(1,K.metaMes[1])));
+else kpi('','Meta de enero',fmt(K.metaMes[1]),'registros','Unos '+Math.ceil(K.metaMes[1]/31)+' por día · este mes van '+fmt(K.regMes)+' (arranque)',null);
+D.insights.forEach(([t,x])=>$('ins').append(el('div','in '+t,x)));
+// escenarios
+(()=>{const t=$('esc');const h=el('tr');['Escenario','Votos','Registros','Faltan','Día','Semana','Mes'].forEach((x,i)=>h.append(el('th',i?'n':'',x)));t.append(h);
+D.escen.forEach(e=>{const r=el('tr',e.nombre==='Meta'?'meta':'');[e.nombre,fmt(e.votos),fmt(e.necesarios),fmt(e.faltan),fmt(e.dia,1),fmt(e.semana),fmt(e.mes)].forEach((x,i)=>r.append(el('td',i?'n':'',x)));t.append(r)})})();
+// tooltip
+function rampa(){const box=$('rampa');box.innerHTML='';const W=box.clientWidth||500,H=200,p={l:30,r:8,t:14,b:24};const s=S('svg',{width:W,height:H});const mx=Math.max(...D.rampa.map(r=>r[1]))*1.15||1;const bw=(W-p.l-p.r)/D.rampa.length;
+D.rampa.forEach(([m,v],i)=>{const h=(H-p.t-p.b)*v/mx;const x=p.l+i*bw+bw*.15,y=H-p.b-h;const cur=m===D.hoy.slice(0,7);const r=S('rect',{x,y,width:bw*.7,height:h,rx:4,fill:cur?'#FF6600':'#5E296E'});r.addEventListener('mousemove',e=>showTip(e,MES[+m.slice(5)-1]+' '+m.slice(0,4)+': '+fmt(v)+' registros'));r.addEventListener('mouseleave',hideTip);s.append(r);
+const tx=S('text',{x:x+bw*.35,y:H-8,'text-anchor':'middle'});tx.textContent=MES[+m.slice(5)-1];s.append(tx);const tv=S('text',{x:x+bw*.35,y:y-4,'text-anchor':'middle'});tv.textContent=v;s.append(tv)});box.append(s)}
+function serie(){const box=$('serie');box.innerHTML='';const d=D.serie;if(!d.length){box.textContent='Aún no hay registros.';return}const W=box.clientWidth||600,H=260,p={l:36,r:12,t:12,b:28};const s=S('svg',{width:W,height:H});
+const mx=Math.max(...d.map(r=>r[2]))*1.1||1,mxd=Math.max(...d.map(r=>r[1]))||1;const iw=(W-p.l-p.r)/d.length;const X=i=>p.l+i*iw+iw/2,Y=v=>H-p.b-(H-p.t-p.b)*v/mx;
+for(let g=0;g<=4;g++){const v=mx*g/4;s.append(S('line',{x1:p.l,x2:W-p.r,y1:Y(v),y2:Y(v),stroke:'#eadff0'}));const t=S('text',{x:p.l-6,y:Y(v)+4,'text-anchor':'end'});t.textContent=Math.round(v);s.append(t)}
+d.forEach((r,i)=>{const h=(H-p.t-p.b)*0.45*r[1]/mxd;if(r[1])s.append(S('rect',{x:X(i)-Math.max(2,iw*.32),y:H-p.b-h,width:Math.max(4,iw*.64),height:h,rx:2,fill:'#FFDE21'}))});
+s.append(S('path',{d:d.map((r,i)=>(i?'L':'M')+X(i)+','+Y(r[2])).join(''),fill:'none',stroke:'#5E296E','stroke-width':3,'stroke-linejoin':'round'}));
+const step=Math.max(1,Math.ceil(d.length/8));d.forEach((r,i)=>{if(i%step===0||i===d.length-1){const t=S('text',{x:X(i),y:H-8,'text-anchor':'middle'});const [y,m,dd]=r[0].split('-');t.textContent=+dd+' '+MES[+m-1];s.append(t)}
+const hit=S('rect',{x:X(i)-iw/2,y:p.t,width:iw,height:H-p.t-p.b,fill:'transparent'});const [y,m,dd]=r[0].split('-');hit.addEventListener('mousemove',e=>showTip(e,+dd+' '+MES[+m-1]+': '+r[1]+' nuevos · '+r[2]+' acumulados'));hit.addEventListener('mouseleave',hideTip);s.append(hit)});
+s.append(S('circle',{cx:X(d.length-1),cy:Y(d[d.length-1][2]),r:5,fill:'#FF6600'}));box.append(s)}
+function hbars(id,rows,cols,colors){const box=$(id);box.innerHTML='';const mx=Math.max(1,...rows.map(r=>cols.reduce((s,c)=>s+r[c],0)));rows.forEach(r=>{const row=el('div','hb');const l=el('div','lab',r[0]||'Sin dato');l.title=r[0];const t=el('div','t');let tot=0;cols.forEach((c,j)=>{tot+=r[c];if(!r[c])return;const i=el('i');i.style.width=(r[c]/mx*100)+'%';i.style.background=colors[j];t.append(i)});
+row.addEventListener('mousemove',e=>showTip(e,(r[0]||'Sin dato')+': '+tot+(cols.length>1?' ('+r[1]+' web · '+r[2]+' base)':'')));row.addEventListener('mouseleave',hideTip);row.append(l,t,el('div','v',fmt(tot)));box.append(row)})}
+hbars('com',D.comunas.map(c=>[c[0]||'Sin comuna',c[1],c[2]]),[1,2],['#5E296E','#CF0FAC']);
+if(D.sinRegistro.length){const w=$('sinreg');w.append(el('div','sub','Comunas urbanas sin registros:'));const ch=el('div','chips');D.sinRegistro.forEach(c=>ch.append(el('span','chip',c)));w.append(ch)}
+hbars('bar',D.barrios,[1],['#FF6600']);
+hbars('edad',D.edades,[1],['#5E296E']);hbars('rol',D.roles,[1],['#CF0FAC']);hbars('tem',D.temas,[1],['#FF6600']);
+(()=>{const t=$('coord');const h=el('tr');['Coordinador / invitó','Web','Base general','Total'].forEach((x,i)=>h.append(el('th',i?'n':'',x)));t.append(h);D.coordinadores.forEach(c=>{const r=el('tr');[c[0],fmt(c[1]),fmt(c[2]),fmt(c[1]+c[2])].forEach((x,i)=>r.append(el('td',i?'n':'',x)));t.append(r)});
+$('coordnota').textContent=K.conEnlace+' de '+K.webUnicos+' registros web llegaron por un enlace personal de coordinador. Los nombres se agrupan por nombre y primer apellido.'})();
+(()=>{const t=$('orig');[['Registros formulario web',K.web],['Únicos por cédula',K.webUnicos],['· Votan en Manizales (18+)',K.votWeb],['· Jóvenes 14-17 (no votan aún)',K.juvenil],['· No votan en Manizales / no saben',K.noMzl],['Contactos base general',K.base],['· Ya estaban en el formulario',K.cruzan],['· Solo en base general',K.baseSolo],['Con correo (web)',K.conCorreo]].forEach(([a,b])=>{const r=el('tr');r.append(el('td',null,a),el('td','n',fmt(b)));t.append(r)})})();
+[['Inscripción de listas',D.cfg.inscripcion],['Corte de registros',+D.cfg.corte.slice(8)+' oct 2027'],['Elección',+D.cfg.eleccion.slice(8)+' oct 2027'],['Últimas 2 semanas','Movilización']].forEach(([a,b])=>{const d=el('div');d.append(el('span',null,a),el('b',null,b));$('fechas').append(d)});
+(()=>{const r=D.cfg.ref2023;const rows=[['Umbral',r.umbral],['Cifra repartidora',r.cifra],['Pacto Histórico',r.pacto],['Colombia Humana',r.ch],['Concejal electo con menos votos',r.minElecto]];const mx=r.cifra*1.05;rows.forEach(x=>{const row=el('div','hb');const t=el('div','t');const i=el('i');i.style.width=(x[1]/mx*100)+'%';i.style.background=x[0].indexOf('Pacto')===0||x[0].indexOf('Colombia')===0?'#CF0FAC':'#5E296E';t.append(i);row.append(el('div','lab',x[0]),t,el('div','v',fmt(x[1])));$('ref').append(row)})})();
+[['📁 Carpeta del equipo',D.cfg.carpeta],['📅 Agenda de Ana María',D.cfg.agenda],['📝 Formulario de registro',D.cfg.formulario]].forEach(([a,b])=>{const l=el('a',null,a);l.href=b;l.target='_blank';$('links').append(l)});
+$('foot').textContent='Supuestos: conversión de registro a voto del 60%; la base general se cuenta como votantes de Manizales salvo que la cédula ya esté en el formulario; los jóvenes de 14-17 y quienes no votan en Manizales no suman a la meta. Ritmos y serie diaria salen solo del formulario web (la base general no tiene fecha). Este panel muestra solo cifras agregadas: ningún nombre, cédula, celular o correo de los registrados (Ley 1581 de 2012). Se actualiza cada vez que se abre.';
+window.__draw=function(){rampa();serie()};window.__draw();
+
+}
+function estado(t){$('upd').textContent=t}
+async function cargar(){
+ if(!CLAVE){estado('Enlace incompleto: pide el enlace del panel al equipo.');return}
+ const btn=$('reload');btn.textContent='Cargando…';
+ try{const r=await fetch(API+'?panel='+encodeURIComponent(CLAVE)+'&json=1');const D=await r.json();
+  try{localStorage.setItem('panel_lj',JSON.stringify(D))}catch(e){}
+  pintar(D);}
+ catch(e){if(!window.__pintado)estado('No se pudo cargar. Revisa el enlace o tu conexión.')}
+ btn.textContent='↻ Actualizar datos';}
+try{const c=localStorage.getItem('panel_lj');if(c&&CLAVE){pintar(JSON.parse(c));window.__pintado=1;$('upd').textContent+=' · actualizando…'}}catch(e){}
+$('reload').addEventListener('click',e=>{e.preventDefault();cargar()});
+cargar();
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>window.__draw&&window.__draw(),150)});
+</script></body></html>
