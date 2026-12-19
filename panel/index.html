@@ -97,7 +97,7 @@ svg text{font-family:Poppins;font-size:11px;fill:var(--mute)}
 <h2>Territorio</h2>
 <div class="grid k2">
  <div class="card"><h3>Registros por comuna</h3>
-  <div class="leg"><span style="--c:var(--m)">Formulario web</span><span style="--c:var(--g)">Base general</span></div>
+  <div class="leg"><span style="--c:var(--m)">Formulario web</span><span style="--c:var(--g)">Base general (por convertir)</span></div>
   <div id="com"></div>
   <div id="sinreg"></div></div>
  <div class="card"><h3>Barrios con más registros (web)</h3><div id="bar"></div></div>
@@ -143,7 +143,7 @@ const K=D.kpi, M=D.escen[1];
 $('upd').textContent=D.actualizado;
 [['días para el corte de registros',K.restantes],['días para la elección',K.diasEleccion],['registros web esta semana',K.r7]].forEach(([t,v])=>{const d=el('div');const b=el('b',null,fmt(v));d.append(b,document.createTextNode(t));$('cd').append(d)});
 function kpi(cls,t,big,small,sub,pct){const c=el('div','card '+cls);c.append(el('h3',null,t));const b=el('div','big',big);if(small){b.append(el('small',null,' '+small))}c.append(b);if(sub)c.append(el('div','sub',sub));if(pct!=null){const br=el('div','bar');const i=el('i');i.style.width=Math.max(1,pct*100)+'%';br.append(i);c.append(br)}$('kpis').append(c)}
-kpi('hero','Registros que cuentan para la meta',fmt(K.registrosMeta),'/ '+fmt(M.necesarios),fmt(M.avance*100,1)+'% de la meta ('+fmt(M.votos)+' votos)',M.avance);
+kpi('hero','Inscritos por formulario (cuentan para la meta)',fmt(K.registrosMeta),'/ '+fmt(M.necesarios),fmt(M.avance*100,1)+'% de la meta ('+fmt(M.votos)+' votos) · aparte: '+fmt(K.baseSolo)+' contactos de la base general por convertir',M.avance);
 kpi('','Faltan para la meta',fmt(M.faltan),null,fmt(M.dia,1)+' por día · '+fmt(M.semana)+' por semana · '+fmt(M.mes)+' por mes');
 kpi('','Ritmo real (últimos 30 días)',fmt(K.ritmoDia30,1),'por día',K.r30+' registros web en 30 días · se necesitan '+fmt(M.dia,1)+'/día',Math.min(1,K.ritmoDia30/M.dia));
 if(K.enRampa)kpi('','Este mes',fmt(K.regMes),'/ '+fmt(K.metaMes[1]),'Registros web del mes frente a la rampa',Math.min(1,K.regMes/Math.max(1,K.metaMes[1])));
@@ -170,13 +170,13 @@ hbars('com',D.comunas.map(c=>[c[0]||'Sin comuna',c[1],c[2]]),[1,2],['#5E296E','#
 if(D.sinRegistro.length){const w=$('sinreg');w.append(el('div','sub','Comunas urbanas sin registros:'));const ch=el('div','chips');D.sinRegistro.forEach(c=>ch.append(el('span','chip',c)));w.append(ch)}
 hbars('bar',D.barrios,[1],['#FF6600']);
 hbars('edad',D.edades,[1],['#5E296E']);hbars('rol',D.roles,[1],['#CF0FAC']);hbars('tem',D.temas,[1],['#FF6600']);
-(()=>{const t=$('coord');const h=el('tr');['Coordinador / invitó','Web','Base general','Total'].forEach((x,i)=>h.append(el('th',i?'n':'',x)));t.append(h);D.coordinadores.forEach(c=>{const r=el('tr');[c[0],fmt(c[1]),fmt(c[2]),fmt(c[1]+c[2])].forEach((x,i)=>r.append(el('td',i?'n':'',x)));t.append(r)});
+(()=>{const t=$('coord');const h=el('tr');['Coordinador / invitó','Formulario (cuentan)','Base general (por convertir)'].forEach((x,i)=>h.append(el('th',i?'n':'',x)));t.append(h);D.coordinadores.forEach(c=>{const r=el('tr');[c[0],fmt(c[1]),fmt(c[2])].forEach((x,i)=>r.append(el('td',i?'n':'',x)));t.append(r)});
 $('coordnota').textContent=K.conEnlace+' de '+K.webUnicos+' registros web llegaron por un enlace personal de coordinador. Los nombres se agrupan por nombre y primer apellido.'})();
 (()=>{const t=$('orig');[['Registros formulario web',K.web],['Únicos por cédula',K.webUnicos],['· Votan en Manizales (18+)',K.votWeb],['· Jóvenes 14-17 (no votan aún)',K.juvenil],['· No votan en Manizales / no saben',K.noMzl],['Contactos base general',K.base],['· Ya estaban en el formulario',K.cruzan],['· Solo en base general',K.baseSolo],['Con correo (web)',K.conCorreo]].forEach(([a,b])=>{const r=el('tr');r.append(el('td',null,a),el('td','n',fmt(b)));t.append(r)})})();
 [['Inscripción de listas',D.cfg.inscripcion],['Corte de registros',+D.cfg.corte.slice(8)+' oct 2027'],['Elección',+D.cfg.eleccion.slice(8)+' oct 2027'],['Últimas 2 semanas','Movilización']].forEach(([a,b])=>{const d=el('div');d.append(el('span',null,a),el('b',null,b));$('fechas').append(d)});
 (()=>{const r=D.cfg.ref2023;const rows=[['Umbral',r.umbral],['Cifra repartidora',r.cifra],['Pacto Histórico',r.pacto],['Colombia Humana',r.ch],['Concejal electo con menos votos',r.minElecto]];const mx=r.cifra*1.05;rows.forEach(x=>{const row=el('div','hb');const t=el('div','t');const i=el('i');i.style.width=(x[1]/mx*100)+'%';i.style.background=x[0].indexOf('Pacto')===0||x[0].indexOf('Colombia')===0?'#CF0FAC':'#5E296E';t.append(i);row.append(el('div','lab',x[0]),t,el('div','v',fmt(x[1])));$('ref').append(row)})})();
 [['📁 Carpeta del equipo',D.cfg.carpeta],['📅 Agenda de Ana María',D.cfg.agenda],['📝 Formulario de registro',D.cfg.formulario]].forEach(([a,b])=>{const l=el('a',null,a);l.href=b;l.target='_blank';$('links').append(l)});
-$('foot').textContent='Supuestos: conversión de registro a voto del 60%; la base general se cuenta como votantes de Manizales salvo que la cédula ya esté en el formulario; los jóvenes de 14-17 y quienes no votan en Manizales no suman a la meta. Ritmos y serie diaria salen solo del formulario web (la base general no tiene fecha). Este panel muestra solo cifras agregadas: ningún nombre, cédula, celular o correo de los registrados (Ley 1581 de 2012). Se actualiza cada vez que se abre.';
+$('foot').textContent='Supuestos: conversión de registro a voto del 60%. Para la meta solo cuentan quienes llenaron el formulario completo y votan en Manizales (no cuentan los jóvenes de 14-17 ni quienes votan en otro municipio). La base general se muestra aparte, como contactos por convertir: no suma a la meta hasta que esas personas llenen el formulario. Ritmos y serie diaria salen solo del formulario web (la base general no tiene fecha). Este panel muestra solo cifras agregadas: ningún nombre, cédula, celular o correo de los registrados (Ley 1581 de 2012). Se actualiza cada vez que se abre.';
 window.__draw=function(){rampa();serie()};window.__draw();
 
 }
