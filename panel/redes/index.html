@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>La Junta · Panel de redes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--n:#FF6600;--a:#FFDE21;--m:#5E296E;--g:#CF0FAC;--l:#E6B8EE;--ink:#2A0A33;--cr:#FFF8F1;--mute:#7a6380;--line:#eadff0;--ig:#CF0FAC;--tt:#FF6600}
+*{box-sizing:border-box;margin:0;padding:0}html,body{overflow-x:hidden}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--cr);color:var(--ink);font-size:15px;line-height:1.45}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 40px}
+header{background:var(--m);color:var(--cr);padding:26px 0 22px;position:relative}
+header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--n) 0 33%,var(--a) 33% 66%,var(--g) 66%)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.kick{font-family:'Bebas Neue';letter-spacing:2px;color:var(--a);font-size:18px}
+h1{font-family:'Bebas Neue';font-weight:400;font-size:52px;line-height:.95}h1 span{color:var(--n)}
+.upd{font-size:13px;color:var(--l);text-align:right}
+.btn{display:inline-block;margin-top:6px;background:var(--a);color:var(--ink);font-weight:600;font-size:13px;padding:7px 14px;border-radius:30px;text-decoration:none}
+h2{font-family:'Bebas Neue';font-weight:400;font-size:30px;color:var(--m);margin:34px 0 12px;display:flex;align-items:center;gap:10px}
+h2:before{content:"";width:10px;height:26px;background:var(--n);border-radius:3px}
+.grid{display:grid;gap:14px}.k2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.card{min-width:0;overflow-x:auto;background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 1px 0 var(--line),0 6px 20px rgba(94,41,110,.06)}
+.card h3{font-size:14px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.red{border-top:6px solid var(--c)}
+.red .nom{font-family:'Bebas Neue';font-size:30px;color:var(--c);line-height:1}
+.red .seg{font-family:'Bebas Neue';font-size:56px;line-height:1;margin-top:6px}
+.red .seg small{font-size:22px;color:var(--mute)}
+.mini{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.mini div{background:var(--cr);border-radius:10px;padding:8px 10px}
+.mini b{display:block;font-family:'Bebas Neue';font-size:26px;font-weight:400;line-height:1.1}
+.mini span{font-size:12px;color:var(--mute)}
+.up{color:#1f9d55}.down{color:#d6336c}
+.ins{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.in{background:#fff;border-radius:12px;padding:12px 14px 12px 46px;position:relative;font-size:14px;box-shadow:0 1px 0 var(--line)}
+.in:before{position:absolute;left:12px;top:10px;font-size:20px}
+.in.ok:before{content:"✅"}.in.alerta:before{content:"⚠️"}.in.info:before{content:"💡"}
+.in.alerta{border-left:4px solid var(--n)}.in.ok{border-left:4px solid #2bb673}.in.info{border-left:4px solid var(--g)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;text-transform:uppercase;color:var(--mute);font-weight:600;padding:6px 8px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.leg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin:4px 0 8px}
+.leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+svg text{font-family:Poppins;font-size:11px;fill:var(--mute)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;padding:6px 9px;border-radius:8px;opacity:0;transition:opacity .1s;white-space:nowrap}
+.empty{background:#fff;border-radius:16px;padding:24px;border:2px dashed var(--l);text-align:center;color:var(--mute)}
+.how ol{padding-left:20px}.how li{margin:5px 0;font-size:14px}.how b{color:var(--m)}
+.foot{font-size:12px;color:var(--mute);margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:560px){h1{font-size:40px}.upd{text-align:left}}
+</style></head><body>
+<header><div class="wrap"><div class="top">
+ <div><div class="kick">La Junta · Ana María Castaño al Concejo</div><h1>Panel de <span>redes</span></h1></div>
+ <div class="upd">Actualizado: <span id="upd"></span><br><a class="btn" id="reload" href="#">↻ Actualizar datos</a></div>
+</div></div></header>
+<main class="wrap">
+<h2>Cómo vamos en redes</h2><div class="grid k2" id="redes"></div>
+<h2>Lo que nos dicen los datos</h2><div class="ins" id="ins"></div>
+<h2>Evolución semana a semana</h2>
+<div class="grid k2">
+ <div class="card"><h3>Seguidores</h3><div class="leg"><span style="--c:var(--ig)">Instagram</span><span style="--c:var(--tt)">TikTok</span></div><div id="cSeg"></div></div>
+ <div class="card"><h3>Alcance semanal</h3><div class="leg"><span style="--c:var(--ig)">Instagram</span><span style="--c:var(--tt)">TikTok</span></div><div id="cAlc"></div></div>
+ <div class="card"><h3>Visualizaciones semanales</h3><div class="leg"><span style="--c:var(--ig)">Instagram</span><span style="--c:var(--tt)">TikTok</span></div><div id="cVis"></div></div>
+ <div class="card"><h3>Interacción (% del alcance)</h3><div class="leg"><span style="--c:var(--ig)">Instagram</span><span style="--c:var(--tt)">TikTok</span></div><div id="cTasa"></div></div>
+</div>
+<h2>Lo que mejor funcionó</h2><div class="card"><table id="mejores"></table></div>
+<h2>Registro semanal</h2><div class="card"><table id="tabla"></table></div>
+<h2>Cómo llenar el registro (cada lunes, 5 minutos)</h2>
+<div class="grid k2 how">
+ <div class="card"><h3>Instagram</h3><ol>
+  <li>En la app: perfil de Ana → <b>Panel profesional</b> → <b>Estadísticas</b> → <b>Últimos 7 días</b>.</li>
+  <li><b>Alcance</b> = Cuentas alcanzadas. <b>Visualizaciones</b> = Visualizaciones. <b>Interacciones</b> = Interacciones.</li>
+  <li><b>Seguidores</b> = número total en el perfil ese día.</li>
+  <li>En <b>Contenido</b>, la publicación con más visualizaciones va en "Mejor publicación".</li></ol></div>
+ <div class="card"><h3>TikTok</h3><ol>
+  <li>En la app: perfil → menú ☰ → <b>TikTok Studio</b> → <b>Estadísticas</b> → <b>Últimos 7 días</b>.</li>
+  <li><b>Alcance</b> = Espectadores. <b>Visualizaciones</b> = Visualizaciones de videos.</li>
+  <li><b>Interacciones</b> = Me gusta + comentarios + compartidos.</li>
+  <li><b>Seguidores</b> = total del perfil. El video con más vistas va en "Mejor publicación".</li></ol></div>
+</div>
+<p class="foot">En la pestaña <b>REDES SEMANAL</b> de la base de datos, cada lunes se agrega una fila por red con la fecha de ese lunes. El panel se actualiza solo cada vez que se abre.</p>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=0)=>Number(n).toLocaleString('es-CO',{maximumFractionDigits:d,minimumFractionDigits:d});
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+const NS='http://www.w3.org/2000/svg';function S(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e}
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const COL={Instagram:'#CF0FAC',TikTok:'#FF6600'};
+const tip=$('tip');function showTip(ev,txt){tip.textContent=txt;tip.style.opacity=1;tip.style.left=Math.min(ev.pageX+12,window.innerWidth-tip.offsetWidth-10)+'px';tip.style.top=(ev.pageY-36)+'px'}function hideTip(){tip.style.opacity=0}
+const fch=s=>{const [y,m,d]=s.split('-');return +d+' '+MES[+m-1]};
+const API='https://script.google.com/macros/s/AKfycbygF3pbGbNp-piX97obYWMv0PkLjxm-UmXL9h4VJBVqaP8_K9Xwmf5ryaJTIhD49-YO/exec';
+const CLAVE=(location.hash||'').replace('#','').trim();
+let D=null;
+function linea(id,campo,pct){const box=$(id);box.innerHTML='';const sems=[...new Set(D.filas.map(f=>f.sem))].sort();if(!sems.length){box.append(el('div','empty','Sin datos todavía'));return}
+const W=box.clientWidth||500,H=200,p={l:44,r:26,t:12,b:26};const s=S('svg',{width:W,height:H});
+const val=f=>pct?(f.alc?f.int/f.alc*100:null):f[campo];
+const vals=D.filas.map(val).filter(v=>v!=null);const mx=(Math.max(...vals,1))*1.12;
+const X=i=>sems.length===1?(W+p.l-p.r)/2:p.l+i*(W-p.l-p.r)/(sems.length-1),Y=v=>H-p.b-(H-p.t-p.b)*v/mx;
+for(let g=0;g<=4;g++){const v=mx*g/4;s.append(S('line',{x1:p.l,x2:W-p.r,y1:Y(v),y2:Y(v),stroke:'#eadff0'}));const t=S('text',{x:p.l-6,y:Y(v)+4,'text-anchor':'end'});t.textContent=pct?v.toFixed(1)+'%':(v>=1000?fmt(v/1000,1)+'k':Math.round(v));s.append(t)}
+const step=Math.max(1,Math.ceil(sems.length/7));sems.forEach((d,i)=>{if(i%step===0||i===sems.length-1){const t=S('text',{x:X(i),y:H-8,'text-anchor':'middle'});t.textContent=fch(d);s.append(t)}});
+Object.keys(COL).forEach(red=>{const pts=sems.map((d,i)=>{const f=D.filas.find(x=>x.sem===d&&x.red===red);const v=f?val(f):null;return v==null?null:[X(i),Y(v),v,d]}).filter(Boolean);if(!pts.length)return;
+s.append(S('path',{d:pts.map((q,i)=>(i?'L':'M')+q[0]+','+q[1]).join(''),fill:'none',stroke:COL[red],'stroke-width':3,'stroke-linejoin':'round'}));
+pts.forEach(q=>{const c=S('circle',{cx:q[0],cy:q[1],r:5,fill:COL[red]});c.addEventListener('mousemove',e=>showTip(e,red+' · semana del '+fch(q[3])+': '+(pct?fmt(q[2],1)+'%':fmt(q[2]))));c.addEventListener('mouseleave',hideTip);s.append(c)})});
+box.append(s)}
+function delta(v,pct){if(v==null)return null;const e=el('span',v>=0?'up':'down',(v>=0?'▲ ':'▼ ')+(pct?fmt(Math.abs(v*100))+'%':fmt(Math.abs(v))));return e}
+function pintar(){
+$('upd').textContent=D.actualizado;['redes','ins','mejores','tabla'].forEach(i=>$(i).innerHTML='');
+const reds=['Instagram','TikTok'];
+reds.forEach(red=>{const r=D.resumen.find(x=>x.red===red);const c=el('div','card red');c.style.setProperty('--c',COL[red]);c.append(el('div','nom',red));
+ if(!r){c.append(el('div','sub','Aún no hay reportes. Anotar el próximo lunes en la pestaña REDES SEMANAL.'));$('redes').append(c);return}
+ const u=r.ultima;const sg=el('div','seg',fmt(u.seg));sg.append(el('small',null,' seguidores'));c.append(sg);
+ const dl=el('div','sub');dl.style.fontSize='13px';dl.append(document.createTextNode('Semana del '+fch(u.sem)+' '));const ds=delta(r.dSeg);if(ds){dl.append(ds,document.createTextNode(' en la semana'))}c.append(dl);
+ const mini=el('div','mini');[['Alcance',u.alc,r.dAlc,true],['Visualizaciones',u.vis],['Interacción',r.tasa!=null?fmt(r.tasa*100,1)+'%':'—'],['Publicaciones',u.pub]].forEach(([t,v,dv,p])=>{const d=el('div');const b=el('b',null,typeof v==='number'?fmt(v):v);if(dv!=null){b.append(document.createTextNode(' '));const x=delta(dv,p);x.style.fontSize='15px';b.append(x)}d.append(b,el('span',null,t));mini.append(d)});c.append(mini);$('redes').append(c)});
+D.insights.forEach(([t,x])=>$('ins').append(el('div','in '+t,x)));
+const mj=D.filas.filter(f=>f.mejor).slice(-8).reverse();const mt=$('mejores');
+if(!mj.length){const tr=el('tr');const td=el('td',null,'Todavía no hay publicaciones destacadas anotadas.');tr.append(td);mt.append(tr)}else{const h=el('tr');['Semana','Red','Publicación','Vistas'].forEach((x,i)=>h.append(el('th',i===3?'n':'',x)));mt.append(h);
+ mj.forEach(f=>{const tr=el('tr');tr.append(el('td',null,fch(f.sem)),el('td',null,f.red));const td=el('td');if(/^https:\/\//.test(f.mejor)){const a=el('a',null,f.mejor.replace(/^https:\/\/(www\.)?/,'').slice(0,60));a.href=f.mejor;a.target='_blank';td.append(a)}else td.textContent=f.mejor;tr.append(td,el('td','n',f.mejorV?fmt(f.mejorV):'—'));mt.append(tr)})}
+const tb=$('tabla');const fl=D.filas.slice().reverse();if(!fl.length){const tr=el('tr');tr.append(el('td',null,'Sin reportes todavía.'));tb.append(tr)}else{const h=el('tr');['Semana','Red','Seguidores','Alcance','Visualizaciones','Interacciones','Interacción','Publicaciones'].forEach((x,i)=>h.append(el('th',i>1?'n':'',x)));tb.append(h);
+ fl.forEach(f=>{const tr=el('tr');[fch(f.sem)+' '+f.sem.slice(0,4),f.red,fmt(f.seg),fmt(f.alc),fmt(f.vis),fmt(f.int),f.alc?fmt(f.int/f.alc*100,1)+'%':'—',fmt(f.pub)].forEach((x,i)=>tr.append(el('td',i>1?'n':'',x)));tb.append(tr)})}
+dibujar()}
+function dibujar(){if(!D)return;linea('cSeg','seg');linea('cAlc','alc');linea('cVis','vis');linea('cTasa',null,true)}
+async function cargar(){if(!CLAVE){$('upd').textContent='Enlace incompleto: pide el enlace al equipo.';return}
+ const b=$('reload');b.textContent='Cargando…';
+ try{const r=await fetch(API+'?panel='+encodeURIComponent(CLAVE)+'&redes=1');D=await r.json();try{localStorage.setItem('panel_redes',JSON.stringify(D))}catch(e){}pintar()}
+ catch(e){if(!D)$('upd').textContent='No se pudo cargar. Revisa el enlace o tu conexión.'}
+ b.textContent='↻ Actualizar datos'}
+try{const c=localStorage.getItem('panel_redes');if(c&&CLAVE){D=JSON.parse(c);pintar();$('upd').textContent+=' · actualizando…'}}catch(e){}
+$('reload').addEventListener('click',e=>{e.preventDefault();cargar()});cargar();
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(dibujar,150)});
+</script></body></html>
